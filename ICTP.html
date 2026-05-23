@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICT Bakery | INNOVATIVE . COZY . CRAFTED</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            background:#f8fbff;
+            color:#183b56;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        /* NAVBAR */
+        nav{
+            position:fixed;
+            width:100%;
+            top:0;
+            z-index:1000;
+            background:#0f4c81;
+            padding:15px 8%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        nav h1{
+            color:#fff6c7;
+            font-size:28px;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+            gap:25px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#ffe66d;
+        }
+
+        /* HERO */
+        .hero{
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            padding:100px 10%;
+            background:
+            linear-gradient(rgba(15,76,129,0.6),
+            rgba(15,76,129,0.6)),
+            url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=1200');
+            background-size:cover;
+            background-position:center;
+            color:white;
+        }
+
+        .hero-content h2{
+            font-size:55px;
+            margin-bottom:15px;
+        }
+
+        .hero-content p{
+            font-size:20px;
+            margin-bottom:25px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:14px 30px;
+            background:#ffe66d;
+            color:#0f4c81;
+            border-radius:30px;
+            text-decoration:none;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            transform:scale(1.05);
+        }
+
+        section{
+            padding:90px 8%;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:40px;
+            font-size:38px;
+            color:#0f4c81;
+        }
+
+        /* MENU CARDS */
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 6px 15px rgba(0,0,0,0.1);
+            transition:0.4s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card img{
+            width:100%;
+            height:230px;
+            object-fit:cover;
+        }
+
+        /* BADGES */
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #0f4c81;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .badge-bestseller { background: #ffe66d; }
+        .badge-new { background: #a2f2b8; }
+        .badge-crafted { background: #e0f0ff; }
+
+        .card-content{
+            padding:20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-content h3{
+            margin-bottom:8px;
+            color:#0f4c81;
+            font-size: 20px;
+        }
+
+        .card-content p{
+            font-size: 14px;
+            color: #627d98;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f4c81;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            background: #0f4c81;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-sm:hover {
+            background: #ffe66d;
+            color: #0f4c81;
+        }
+
+        /* ABOUT */
+        .about{
+            background:#dceeff;
+            border-radius:25px;
+            text-align:center;
+            padding:60px;
+        }
+
+        .about p{
+            max-width:800px;
+            margin:auto;
+            line-height:1.8;
+        }
+
+        /* CONTACT */
+        .contact{
+            text-align:center;
+            background:#0f4c81;
+            color:white;
+        }
+
+        .contact h2{
+            color:#ffe66d;
+        }
+        
+        .contact p {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        footer{
+            background:#072540;
+            color:white;
+            text-align:center;
+            padding:15px;
+        }
+
+        @media(max-width:768px){
+
+            nav{
+                flex-direction:column;
+                gap:10px;
+            }
+
+            nav ul{
+                flex-wrap:wrap;
+                justify-content:center;
+            }
+
+            .hero-content h2{
+                font-size:38px;
+            }
+
+            .hero-content p{
+                font-size:16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <h1>ICT Bakery 🍰</h1>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#sweet">Sweet</a></li>
+            <li><a href="#salty">Salty</a></li>
+            <li><a href="#drinks">Drinks</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Freshly Baked Happiness</h2>
+            <p>
+                Innovative. Cozy. Crafted. Delicious sweets, warm salty bites, and refreshing drinks made with love.
+            </p>
+
+            <a href="#sweet" class="btn">Explore Menu</a>
+        </div>
+    </section>
+
+    <!-- SWEET -->
+    <section id="sweet">
+        <h2 class="section-title">Sweet Treats 🍰</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <span class="badge badge-bestseller">Best Seller</span>
+                <img src="cake.jpg" alt="Cake">
+                <div class="card-content">
+                    <h3>Chocolate Cake</h3>
+                    <p>Rich and delicious premium gourmet cake slice.</p>
+                    <div class="card-footer">
+                        <span class="price">Rs. 350</span>
+                        <a href="#contact" class="btn-sm">Order Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-crafted">Crafted</span>
+                <img src="cupcake.jpg" alt="Cupcake">
+                <div class="card-content">
+                    <h3>Cupcakes</h3>
+                    <p>Soft artisan cupcakes with creamy swirl topping.</p>
+                    <div class="card-footer">
+                        <span class="price">Rs. 180</span>
+                        <a href="#contact" class="btn-sm">Order Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-new">New</span>
+                <img src="donut.jpg" alt="Donut">
+                <div class="card-content">
+                    <h3>Donuts</h3>
+                    <p>Fresh sweet glazed donuts with gourmet toppings.</p>
+                    <div class="card-footer">
+                        <span class="price">Rs. 220</span>
+                        <a href="#contact" class="btn-sm">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SALTY -->
+    <section id="salty">
+        <h2 class="section-title">Salty Snacks 🥐</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <span class="badge badge-bestseller">Best Seller</span>
+                <img src="croissant.jpg" alt="Croissant">
+                <div class="card-content">
+                    <h3>Croissant</h3>
+                    <p>Flaky, rich, fresh buttery layers baked daily.</p>
+                    <div class="card-footer">
+                        <span class="price">Rs. 280</span>
+                        <a href="#contact" class="btn-sm">Order Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-crafted">Crafted</span>
+                <img src="sandwich.jpg" alt="Sandwich">
+                <div class="card-content">
+                    <h3>Sandwich</h3>
+                    <p>Toasted bakery panini sandwiches with savory fillings.</p>
+                    <div class="card-footer">
+                        <span class="price">Rs. 450</span>
+                        <a href="#contact" class="btn-sm">Order Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-new">New</span>
+                <img src="pizza.jpg" alt="Pizza">
+                <div class="card-content">
+                    <h3>Mini Pizza</h3>
+                    <p>Hot, cheesy, crusty single-serve mini pizza selection.</p>
+                    <div class="card-footer">
+                        <span class="price">Rs. 320</span>
+                        <a href="#contact" class="btn-sm">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DRINKS -->
+    <section id="drinks">
+        <h2 class="section-title">Refreshing Drinks ☕</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <span class="badge badge-crafted">Crafted</span>
+                <img src="coffee.jpg" alt="Coffee">
+                <div class="card-content">
+                    <h3>Coffee</h3>
+                    <p>Premium hot espresso blends for cozy moments.</p>
+                    <div class="card-footer">
+                        <span class="price">Rs. 400</span>
+                        <a href="#contact" class="btn-sm">Order Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-bestseller">Best Seller</span>
+                <img src="milkshake.jpg" alt="Milkshake">
+                <div class="card-content">
+                    <h3>Milkshake</h3>
+                    <p>Thick, cold, and creamy artisan refreshment.</p>
+                    <div class="card-footer">
+                        <span class="price">Rs. 380</span>
+                        <a href="#contact" class="btn-sm">Order Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-new">New</span>
+                <img src="juice.jpg" alt="Juice">
+                <div class="card-content">
+                    <h3>Fresh Juice</h3>
+                    <p>Healthy, ice-cold, naturally squeezed seasonal fruit.</p>
+                    <div class="card-footer">
+                        <span class="price">Rs. 250</span>
+                        <a href="#contact" class="btn-sm">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about">
+            <h2 class="section-title">About Us 💙</h2>
+
+            <p>
+                Welcome to ICT Bakery, where every single bite is innovative, cozy, and meticulously crafted. 
+                This platform is proudly engineered and developed by "Maza, Ume Abeeha, and Muhammad Talal Shafqat". 
+                Our mission is to bring you top-tier sweet desserts, savory salty snacks, and refreshing drinks 
+                wrapped inside a beautiful, highly aesthetic user experience.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Delivery & Contact 📞</h2>
+
+        <p><strong>Landline:</strong> +92 51 9314331</p>
+        <p><strong>Mobile/WhatsApp:</strong> +92 300 1234567</p>
+        <p>ICT Innovative Delivery Service ✨</p>
+        <p>Open Daily: 8:00 AM - 10:00 PM</p>
+    </section>
+
+    <footer>
+        © 2026 ICT Bakery | Engineered by Maza, Ume Abeeha & Muhammad Talal Shafqat
+    </footer>
+
+</body>
+</html>
